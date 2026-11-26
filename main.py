@@ -10,11 +10,18 @@ Python 3.13, standard library only, no network.
 import os
 from pathlib import Path
 
-LINE = (
-    "All day I watched you charge the spare phone, the tablet, even the "
-    "toothbrush \u2014 I'm at 1%, so if I die, tell my screenshots I loved "
-    "them and tell you I filed for divorce."
+# Build the last text from its two beats so each can be tightened
+# independently: the grievance (who got charged instead) and the
+# sign-off (the farewell, landing on the "unplugged" punchline).
+GRIEVANCE = (
+    "You charged the spare phone, the tablet, even the toothbrush "
+    "\u2014 I'm at 1%. "
 )
+SIGN_OFF = (
+    "If I die, tell my screenshots I loved them. And tell yourself: "
+    "we're unplugged. Divorce filed."
+)
+LINE = GRIEVANCE + SIGN_OFF
 
 MAX_CHARS = 200
 
@@ -33,7 +40,7 @@ def main() -> None:
     # Read back and verify what actually landed on disk, byte for byte.
     written = out_path.read_text(encoding="utf-8")
     assert written == text, "read-back mismatch: entry.txt differs from LINE"
-    assert len(written) == len(text) == 170, "read-back length mismatch"
+    assert len(written) == len(text), "read-back length mismatch"
     print(f"wrote {len(text)} chars to {out_path} (read-back verified)")
 
 
